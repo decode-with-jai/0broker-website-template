@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>0Broker — Invest with Clarity. Trade with Confidence.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#081420;
+    --bg-alt:#0E2233;
+    --bg-card:#102A3D;
+    --bg-card-hover:#15334A;
+    --border:rgba(255,255,255,0.08);
+    --text:#EAF2F6;
+    --text-muted:#8FA8B8;
+    --mint:#2ECC9C;
+    --mint-dim:rgba(46,204,156,0.12);
+    --amber:#F2B544;
+    --red:#FF6B6B;
+    --grad-hero: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(46,204,156,0.16), transparent 60%);
+    --shadow: 0 20px 60px rgba(0,0,0,0.35);
+    --radius: 14px;
+    --maxw: 1200px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--mint); color:#08160F; }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+  .section{ padding:100px 0; position:relative; }
+  .section-tight{ padding:70px 0; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--mint); margin-bottom:14px; font-weight:500;
+  }
+  .eyebrow::before{
+    content:''; width:18px; height:1px; background:var(--mint);
+    display:inline-block;
+  }
+  .section-head{ max-width:680px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(1.9rem, 4vw, 2.7rem); margin-bottom:14px; }
+  .section-head p{ color:var(--text-muted); font-size:1.05rem; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 28px; border-radius:10px; font-weight:600; font-size:0.95rem;
+    border:1px solid transparent; cursor:pointer; transition:all .25s ease;
+    font-family:'Inter', sans-serif; white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--mint), #25b389);
+    color:#06150F; box-shadow:0 8px 24px rgba(46,204,156,0.25);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(46,204,156,0.35); }
+  .btn-ghost{
+    background:rgba(255,255,255,0.03); color:var(--text); border:1px solid var(--border);
+    backdrop-filter:blur(6px);
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.18); }
+  .btn-block{ width:100%; }
+
+  /* ============ NAVBAR ============ */
+  header.nav-wrap{
+    position:sticky; top:0; z-index:1000;
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:var(--maxw); margin:0 auto;
+    background:rgba(8,20,32,0.7); backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:1.35rem; letter-spacing:-0.02em;
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--mint), var(--amber));
+    display:flex; align-items:center; justify-content:center;
+    color:#06150F; font-weight:700; font-size:1.1rem;
+  }
+  .logo span{ color:var(--mint); }
+
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-links a{
+    font-size:0.92rem; font-weight:500; color:var(--text-muted);
+    transition:color .2s ease; position:relative;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{ display:flex; align-items:center; gap:12px; }
+
+  .hamburger{
+    display:none; flex-direction:column; gap:5px; cursor:pointer;
+    background:none; border:none; padding:6px;
+  }
+  .hamburger span{
+    width:24px; height:2px; background:var(--text); border-radius:2px;
+    transition:all .25s ease;
+  }
+  .hamburger.active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2){ opacity:0; }
+  .hamburger.active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ============ TICKER ============ */
+  .ticker{
+    background:var(--bg-alt); border-bottom:1px solid var(--border);
+    overflow:hidden; white-space:nowrap; padding:9px 0;
+  }
+  .ticker-track{
+    display:inline-flex; gap:48px; animation:scrollTicker 38s linear infinite;
+    padding-left:48px;
+  }
+  .ticker-item{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.82rem; color:var(--text-muted);
+  }
+  .ticker-item b{ color:var(--text); font-weight:600; }
+  .ticker-item .up{ color:var(--mint); }
+  .ticker-item .down{ color:var(--red); }
+  @keyframes scrollTicker{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; padding:90px 0 70px; background:var(--grad-hero);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.5vw, 4rem); margin-bottom:22px;
+  }
+  .hero h1 .accent{
+    color:var(--mint);
+    background:linear-gradient(135deg, var(--mint), var(--amber));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero p.lead{
+    font-size:1.12rem; color:var(--text-muted); max-width:520px; margin-bottom:34px;
+  }
+  .hero-cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
+  .hero-trust{
+    display:flex; gap:28px; flex-wrap:wrap; color:var(--text-muted); font-size:0.85rem;
+  }
+  .hero-trust strong{ color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:1.15rem; display:block; }
+
+  .hero-visual{
+    position:relative; background:var(--bg-card);
+    border:1px solid var(--border); border-radius:18px; padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .chart-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;
+  }
+  .chart-head .sym{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:1.05rem; }
+  .chart-head .price{ font-family:'JetBrains Mono',monospace; color:var(--mint); font-weight:700; }
+  .chart-svg{ width:100%; height:220px; display:block; }
+  .candle{ transform-origin:bottom; animation:growCandle .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes growCandle{
+    from{ transform:scaleY(0); opacity:0; }
+    to{ transform:scaleY(1); opacity:1; }
+  }
+  .line-path{
+    stroke-dasharray:600; stroke-dashoffset:600;
+    animation:drawLine 2.2s ease forwards .4s;
+  }
+  @keyframes drawLine{ to{ stroke-dashoffset:0; } }
+
+  .hero-watchlist{
+    margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  }
+  .wl-item{
+    background:rgba(255,255,255,0.03); border:1px solid var(--border);
+    border-radius:10px; padding:10px 12px; font-size:0.8rem;
+  }
+  .wl-item .name{ color:var(--text-muted); font-family:'JetBrains Mono',monospace; }
+  .wl-item .val{ font-family:'JetBrains Mono',monospace; font-weight:700; margin-top:3px; }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.08s; }
+  .reveal-delay-2{ transition-delay:.16s; }
+  .reveal-delay-3{ transition-delay:.24s; }
+  .reveal-delay-4{ transition-delay:.32s; }
+
+  /* ============ ABOUT ============ */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .about-panel{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:30px; display:grid; gap:18px;
+  }
+  .about-row{ display:flex; gap:16px; align-items:flex-start; }
+  .about-row .ic{
+    width:44px; height:44px; border-radius:10px; flex-shrink:0;
+    background:var(--mint-dim); color:var(--mint);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .about-row h4{ font-size:1rem; margin-bottom:4px; }
+  .about-row p{ color:var(--text-muted); font-size:0.92rem; }
+  .about-text p{ color:var(--text-muted); margin-bottom:16px; }
+  .about-text p:last-child{ margin-bottom:0; }
+
+  /* ============ SERVICES ============ */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .service-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px 24px; transition:all .3s ease; position:relative; overflow:hidden;
+  }
+  .service-card:hover{
+    transform:translateY(-6px); border-color:rgba(46,204,156,0.35);
+    background:var(--bg-card-hover); box-shadow:var(--shadow);
+  }
+  .service-card .ic{
+    width:48px; height:48px; border-radius:12px; margin-bottom:18px;
+    background:linear-gradient(135deg, var(--mint-dim), rgba(242,181,68,0.10));
+    color:var(--mint); display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+  }
+  .service-card h3{ font-size:1.08rem; margin-bottom:8px; }
+  .service-card p{ color:var(--text-muted); font-size:0.9rem; }
+  .service-card .tag{
+    position:absolute; top:20px; right:20px; font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem; color:var(--text-muted); opacity:0.5;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .steps{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; position:relative;
+  }
+  .step{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px 22px; position:relative;
+  }
+  .step .num{
+    font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--mint);
+    letter-spacing:0.1em; margin-bottom:14px; display:block;
+  }
+  .step h3{ font-size:1.05rem; margin-bottom:10px; }
+  .step p{ color:var(--text-muted); font-size:0.9rem; }
+  .step::after{
+    content:'\f061'; font-family:'Font Awesome 6 Free'; font-weight:900;
+    position:absolute; top:30px; right:-30px; color:var(--text-muted); opacity:0.35;
+    font-size:0.9rem;
+  }
+  .step:last-child::after{ display:none; }
+
+  /* ============ SHOWCASE (Platform mockup) ============ */
+  .showcase-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+  }
+  .phone{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:28px;
+    padding:18px; max-width:320px; margin:0 auto; box-shadow:var(--shadow);
+  }
+  .phone-screen{
+    background:var(--bg); border-radius:18px; padding:18px; height:520px; overflow:hidden;
+    position:relative; display:flex; flex-direction:column;
+  }
+  .phone-screen .ps-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;
+  }
+  .phone-screen .ps-head .greet{ font-size:0.75rem; color:var(--text-muted); }
+  .phone-screen .ps-head .bal{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.3rem; }
+  .ps-balance{
+    background:linear-gradient(135deg, rgba(46,204,156,0.15), rgba(242,181,68,0.08));
+    border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px;
+  }
+  .ps-balance .label{ font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px; }
+  .ps-balance .amt{ font-family:'JetBrains Mono',monospace; font-size:1.5rem; font-weight:700; }
+  .ps-balance .chg{ color:var(--mint); font-size:0.78rem; margin-top:4px; font-family:'JetBrains Mono',monospace; }
+  .ps-list-title{ font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.08em; }
+  .ps-stock{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--border); font-size:0.85rem;
+  }
+  .ps-stock:last-child{ border-bottom:none; }
+  .ps-stock .nm{ font-weight:600; }
+  .ps-stock .ex{ font-size:0.72rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace; }
+  .ps-stock .right{ text-align:right; font-family:'JetBrains Mono',monospace; }
+  .ps-cta{
+    margin-top:auto; background:var(--mint); color:#06150F; text-align:center;
+    padding:13px; border-radius:12px; font-weight:700; font-size:0.88rem;
+  }
+  .showcase-text ul{ list-style:none; display:grid; gap:18px; margin-top:24px; }
+  .showcase-text ul li{ display:flex; gap:14px; align-items:flex-start; color:var(--text-muted); font-size:0.95rem; }
+  .showcase-text ul li i{ color:var(--mint); margin-top:4px; }
+
+  /* ============ STATS ============ */
+  .stats-band{
+    background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; text-align:center;
+  }
+  .stat .num{
+    font-family:'Space Grotesk', sans-serif; font-size:clamp(2rem,4vw,2.8rem); font-weight:700;
+    color:var(--mint);
+  }
+  .stat .lbl{ color:var(--text-muted); font-size:0.9rem; margin-top:8px; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .testi-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px; display:flex; flex-direction:column; gap:18px;
+  }
+  .testi-stars{ color:var(--amber); font-size:0.85rem; }
+  .testi-card p.quote{ color:var(--text-muted); font-size:0.95rem; flex-grow:1; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--mint), var(--amber)); color:#06150F; font-weight:700; font-family:'Space Grotesk',sans-serif;
+  }
+  .testi-person .name{ font-weight:600; font-size:0.92rem; }
+  .testi-person .loc{ color:var(--text-muted); font-size:0.8rem; }
+
+  /* ============ FAQ ============ */
+  .faq-list{ max-width:760px; }
+  .faq-item{
+    border:1px solid var(--border); border-radius:12px; margin-bottom:12px; overflow:hidden;
+    background:var(--bg-card);
+  }
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:20px 24px; cursor:pointer; font-weight:600; font-size:0.98rem;
+  }
+  .faq-q i{ color:var(--mint); transition:transform .3s ease; flex-shrink:0; }
+  .faq-item.active .faq-q i{ transform:rotate(45deg); }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+  }
+  .faq-a-inner{ padding:0 24px 20px; color:var(--text-muted); font-size:0.92rem; }
+  .faq-item.active .faq-a{ max-height:240px; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1.2fr; gap:50px;
+  }
+  .contact-info-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:30px; display:flex; flex-direction:column; gap:22px; height:fit-content;
+  }
+  .contact-info-row{ display:flex; gap:14px; align-items:flex-start; }
+  .contact-info-row .ic{
+    width:42px; height:42px; border-radius:10px; background:var(--mint-dim); color:var(--mint);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-info-row h4{ font-size:0.92rem; margin-bottom:3px; }
+  .contact-info-row p{ color:var(--text-muted); font-size:0.86rem; }
+  .social-row{ display:flex; gap:10px; margin-top:6px; }
+  .social-row a{
+    width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; transition:all .2s ease;
+    color:var(--text-muted);
+  }
+  .social-row a:hover{ background:var(--mint-dim); color:var(--mint); border-color:transparent; }
+
+  .form-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:32px;
+  }
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-grid .full{ grid-column:1/-1; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{ font-size:0.82rem; color:var(--text-muted); font-weight:500; }
+  .field input, .field select, .field textarea{
+    background:var(--bg); border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px; color:var(--text); font-family:'Inter',sans-serif; font-size:0.92rem;
+    outline:none; transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--mint); }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .form-note{ font-size:0.78rem; color:var(--text-muted); margin-top:14px; }
+  .form-success{
+    display:none; align-items:center; gap:10px; background:var(--mint-dim); color:var(--mint);
+    border-radius:10px; padding:12px 16px; font-size:0.88rem; margin-top:14px;
+  }
+  .form-success.show{ display:flex; }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--bg-alt); border-top:1px solid var(--border); padding-top:70px; }
+  .footer-grid{
+    display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px;
+  }
+  .footer-brand p{ color:var(--text-muted); font-size:0.9rem; margin:16px 0 20px; max-width:300px; }
+  .footer-col h4{ font-size:0.9rem; margin-bottom:18px; }
+  .footer-col ul{ list-style:none; display:grid; gap:12px; }
+  .footer-col ul li a{ color:var(--text-muted); font-size:0.88rem; transition:color .2s ease; }
+  .footer-col ul li a:hover{ color:var(--mint); }
+  .footer-bottom{
+    border-top:1px solid var(--border); padding:24px 0; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:12px; color:var(--text-muted); font-size:0.8rem;
+  }
+  .footer-disclaimer{
+    border-top:1px solid var(--border); padding:20px 0 36px; color:var(--text-muted); font-size:0.76rem; line-height:1.7;
+  }
+
+  /* ============ MODALS ============ */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(4,10,16,0.7); backdrop-filter:blur(6px);
+    display:none; align-items:center; justify-content:center; z-index:2000; padding:24px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:16px;
+    max-width:680px; width:100%; max-height:80vh; overflow-y:auto; padding:32px;
+    box-shadow:var(--shadow); animation:modalIn .25s ease;
+  }
+  @keyframes modalIn{ from{ opacity:0; transform:translateY(20px) scale(.98); } to{ opacity:1; transform:translateY(0) scale(1); } }
+  .modal-box h2{ font-size:1.5rem; margin-bottom:6px; }
+  .modal-sub{ color:var(--text-muted); font-size:0.82rem; margin-bottom:20px; }
+  .modal-box h4{ font-size:1rem; margin:18px 0 8px; color:var(--mint); }
+  .modal-box p, .modal-box li{ color:var(--text-muted); font-size:0.9rem; margin-bottom:8px; }
+  .modal-box ul{ padding-left:20px; }
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:rgba(255,255,255,0.05); border:1px solid var(--border);
+    width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--text); transition:all .2s ease;
+  }
+  .modal-close:hover{ background:rgba(255,255,255,0.12); }
+  .modal-box{ position:relative; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1024px){
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .steps{ grid-template-columns:repeat(2,1fr); }
+    .steps .step::after{ display:none; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); gap:36px; }
+    .testi-grid{ grid-template-columns:repeat(1,1fr); }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 860px){
+    .hero-grid, .about-grid, .showcase-wrap, .contact-grid{ grid-template-columns:1fr; }
+    .hero-grid{ gap:40px; }
+    .showcase-wrap{ gap:30px; }
+    .showcase-wrap .phone{ order:-1; }
+  }
+  @media (max-width: 768px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:rgba(8,20,32,0.98);
+      backdrop-filter:blur(16px); flex-direction:column; padding:24px; gap:18px;
+      border-bottom:1px solid var(--border); transform:translateY(-10px); opacity:0;
+      pointer-events:none; transition:all .25s ease;
+    }
+    .nav-links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+    .nav-cta{ display:none; }
+    .nav-links .nav-cta-mobile{ display:flex; gap:12px; margin-top:8px; }
+    .hamburger{ display:flex; }
+    .section{ padding:64px 0; }
+    .services-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .form-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; gap:30px; }
+    .hero-trust{ gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav-wrap">
+  <nav>
+    <a href="#home" class="logo">
+      <span class="logo-mark">0B</span>
+      0<span>Broker</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it Works</a>
+      <a href="#showcase">Platform</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Login</a>
+      <a href="#contact" class="btn btn-primary">Open Free Account</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Ticker tape -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><b>NIFTY 50</b> 24,812.35 <span class="up">▲ 0.64%</span></span>
+      <span class="ticker-item"><b>SENSEX</b> 81,640.10 <span class="up">▲ 0.58%</span></span>
+      <span class="ticker-item"><b>BANKNIFTY</b> 53,290.75 <span class="down">▼ 0.21%</span></span>
+      <span class="ticker-item"><b>RELIANCE</b> 2,945.20 <span class="up">▲ 1.12%</span></span>
+      <span class="ticker-item"><b>TCS</b> 3,812.55 <span class="down">▼ 0.34%</span></span>
+      <span class="ticker-item"><b>HDFCBANK</b> 1,648.90 <span class="up">▲ 0.47%</span></span>
+      <span class="ticker-item"><b>INFY</b> 1,512.65 <span class="up">▲ 0.89%</span></span>
+      <span class="ticker-item"><b>USDINR</b> 86.42 <span class="down">▼ 0.05%</span></span>
+      <span class="ticker-item"><b>GOLD (MCX)</b> 71,230 <span class="up">▲ 0.32%</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item"><b>NIFTY 50</b> 24,812.35 <span class="up">▲ 0.64%</span></span>
+      <span class="ticker-item"><b>SENSEX</b> 81,640.10 <span class="up">▲ 0.58%</span></span>
+      <span class="ticker-item"><b>BANKNIFTY</b> 53,290.75 <span class="down">▼ 0.21%</span></span>
+      <span class="ticker-item"><b>RELIANCE</b> 2,945.20 <span class="up">▲ 1.12%</span></span>
+      <span class="ticker-item"><b>TCS</b> 3,812.55 <span class="down">▼ 0.34%</span></span>
+      <span class="ticker-item"><b>HDFCBANK</b> 1,648.90 <span class="up">▲ 0.47%</span></span>
+      <span class="ticker-item"><b>INFY</b> 1,512.65 <span class="up">▲ 0.89%</span></span>
+      <span class="ticker-item"><b>USDINR</b> 86.42 <span class="down">▼ 0.05%</span></span>
+      <span class="ticker-item"><b>GOLD (MCX)</b> 71,230 <span class="up">▲ 0.32%</span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal visible">
+      <div class="eyebrow">SEBI Registered Stockbroker · NSE · BSE · MCX</div>
+      <h1>Invest with clarity.<br>Trade with <span class="accent">confidence.</span></h1>
+      <p class="lead">0Broker gives you zero-brokerage equity delivery, flat ₹20 F&O trades, direct mutual funds and a research desk that actually does the homework — all from one fast, secure app.</p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Open Free Demat Account</a>
+        <a href="#how" class="btn btn-ghost"><i class="fa-regular fa-circle-play"></i> See How It Works</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>₹0</strong>Brokerage on Equity Delivery</div>
+        <div><strong>15 min</strong>Paperless Account Opening</div>
+        <div><strong>4.6 ★</strong>Rated on Play Store</div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal visible reveal-delay-2">
+      <div class="chart-head">
+        <span class="sym mono">NIFTY 50</span>
+        <span class="price">24,812.35 ▲ 0.64%</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <line x1="0" y1="40" x2="400" y2="40" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="190" x2="400" y2="190" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <!-- Candles -->
+        <g class="mono" font-size="0">
+          <rect class="candle" x="14"  y="120" width="10" height="60" fill="#2ECC9C" style="animation-delay:.05s"/>
+          <rect class="candle" x="34"  y="100" width="10" height="40" fill="#FF6B6B" style="animation-delay:.10s"/>
+          <rect class="candle" x="54"  y="90"  width="10" height="80" fill="#2ECC9C" style="animation-delay:.15s"/>
+          <rect class="candle" x="74"  y="130" width="10" height="35" fill="#FF6B6B" style="animation-delay:.20s"/>
+          <rect class="candle" x="94"  y="80"  width="10" height="90" fill="#2ECC9C" style="animation-delay:.25s"/>
+          <rect class="candle" x="114" y="110" width="10" height="50" fill="#2ECC9C" style="animation-delay:.30s"/>
+          <rect class="candle" x="134" y="95"  width="10" height="45" fill="#FF6B6B" style="animation-delay:.35s"/>
+          <rect class="candle" x="154" y="70"  width="10" height="100" fill="#2ECC9C" style="animation-delay:.40s"/>
+          <rect class="candle" x="174" y="105" width="10" height="55" fill="#FF6B6B" style="animation-delay:.45s"/>
+          <rect class="candle" x="194" y="60"  width="10" height="110" fill="#2ECC9C" style="animation-delay:.50s"/>
+          <rect class="candle" x="214" y="85"  width="10" height="70" fill="#2ECC9C" style="animation-delay:.55s"/>
+          <rect class="candle" x="234" y="100" width="10" height="40" fill="#FF6B6B" style="animation-delay:.60s"/>
+          <rect class="candle" x="254" y="65"  width="10" height="95" fill="#2ECC9C" style="animation-delay:.65s"/>
+          <rect class="candle" x="274" y="50"  width="10" height="120" fill="#2ECC9C" style="animation-delay:.70s"/>
+          <rect class="candle" x="294" y="90"  width="10" height="60" fill="#FF6B6B" style="animation-delay:.75s"/>
+          <rect class="candle" x="314" y="40"  width="10" height="135" fill="#2ECC9C" style="animation-delay:.80s"/>
+          <rect class="candle" x="334" y="55"  width="10" height="100" fill="#2ECC9C" style="animation-delay:.85s"/>
+          <rect class="candle" x="354" y="75"  width="10" height="70" fill="#FF6B6B" style="animation-delay:.90s"/>
+          <rect class="candle" x="374" y="35"  width="10" height="130" fill="#2ECC9C" style="animation-delay:.95s"/>
+        </g>
+        <path class="line-path" d="M14,150 L34,120 L54,140 L74,160 L94,110 L114,130 L134,150 L154,90 L174,135 L194,75 L214,95 L234,125 L254,80 L274,55 L294,100 L314,45 L334,60 L354,90 L394,40"
+          fill="none" stroke="#F2B544" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-watchlist">
+        <div class="wl-item"><div class="name">RELIANCE</div><div class="val" style="color:var(--mint)">2,945.20 ▲</div></div>
+        <div class="wl-item"><div class="name">HDFCBANK</div><div class="val" style="color:var(--mint)">1,648.90 ▲</div></div>
+        <div class="wl-item"><div class="name">TCS</div><div class="val" style="color:var(--red)">3,812.55 ▼</div></div>
+        <div class="wl-item"><div class="name">INFY</div><div class="val" style="color:var(--mint)">1,512.65 ▲</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">Who We Are</div>
+        <h2>Built for the way India invests today</h2>
+        <div class="about-text">
+          <p>0Broker is a SEBI-registered stockbroker and member of the NSE, BSE and MCX, built to remove the friction between you and the markets. We started with one question: why should investing your own savings cost so much?</p>
+          <p>So we stripped brokerage on equity delivery to zero, kept intraday and F&O pricing flat and transparent, and put research, charting and order execution inside a single app that loads fast even on a 4G connection in a small town.</p>
+          <p>Whether you're placing your first SIP or running a multi-leg options strategy, 0Broker is built to get out of your way and let your decisions do the work.</p>
+        </div>
+      </div>
+      <div class="about-panel reveal reveal-delay-1">
+        <div class="about-row">
+          <div class="ic"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h4>Regulated & Trusted</h4>
+            <p>SEBI Registration No. INZ000XXXXXX · Depository Participant with CDSL · Member of NSE, BSE & MCX.</p>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ic"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <h4>Built for Speed</h4>
+            <p>Sub-second order execution and a streamlined UI designed with active traders and first-time investors alike.</p>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ic"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <div>
+            <h4>Transparent Pricing</h4>
+            <p>₹0 brokerage on equity delivery, flat ₹20 (or 0.03%, whichever is lower) on intraday & F&O. No hidden charges.</p>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ic"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <h4>Real Human Support</h4>
+            <p>Multilingual support team across chat, call and email — average response time under 5 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What You Can Trade</div>
+      <h2>One account. Every market that matters.</h2>
+      <p>From your first stock purchase to advanced derivatives strategies — 0Broker covers the full spectrum of Indian markets under a single login.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <span class="tag">EQ</span>
+        <div class="ic"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Equity Trading</h3>
+        <p>Buy and sell stocks on NSE & BSE with zero brokerage on delivery trades and real-time market depth.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="tag">F&O</span>
+        <div class="ic"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Futures & Options</h3>
+        <p>Trade index and stock derivatives with a live option chain, Greeks, and flat ₹20 per executed order.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="tag">MF</span>
+        <div class="ic"><i class="fa-solid fa-coins"></i></div>
+        <h3>Mutual Funds</h3>
+        <p>Invest in 5,000+ direct mutual fund plans with zero commission and one-tap SIPs starting at ₹100.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <span class="tag">IPO</span>
+        <div class="ic"><i class="fa-solid fa-building-columns"></i></div>
+        <h3>IPO Applications</h3>
+        <p>Apply to mainboard and SME IPOs via UPI in three taps, and track allotment status in real time.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="tag">MCX</span>
+        <div class="ic"><i class="fa-solid fa-fire-flame-curved"></i></div>
+        <h3>Commodity Trading</h3>
+        <p>Trade gold, silver, crude oil, natural gas and agri-commodities on MCX with competitive margins.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="tag">CDS</span>
+        <div class="ic"><i class="fa-solid fa-money-bill-transfer"></i></div>
+        <h3>Currency Derivatives</h3>
+        <p>Trade USDINR, EURINR, GBPINR and JPYINR futures & options with low margin requirements.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="tag">A/C</span>
+        <div class="ic"><i class="fa-solid fa-id-card"></i></div>
+        <h3>Demat & Trading Account</h3>
+        <p>Open a free, fully paperless Demat + Trading account in under 15 minutes with Aadhaar e-KYC.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <span class="tag">R&D</span>
+        <div class="ic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>Research & Advisory</h3>
+        <p>Daily market notes, technical and fundamental stock picks from our SEBI-registered research desk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Getting Started</div>
+      <h2>From sign-up to your first trade in four steps</h2>
+      <p>Our onboarding is fully digital — no paperwork, no branch visits, no waiting days for activation.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <span class="num mono">STEP 01</span>
+        <h3>Sign up online</h3>
+        <p>Enter your mobile number, email and PAN. We verify your details instantly using your PAN database record.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="num mono">STEP 02</span>
+        <h3>Complete e-KYC</h3>
+        <p>Upload your Aadhaar, take a quick selfie and e-sign the account opening form with Aadhaar OTP — no physical documents.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <span class="num mono">STEP 03</span>
+        <h3>Add funds</h3>
+        <p>Link your bank account via UPI or net banking. Funds reflect in your trading wallet instantly, 24x7.</p>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <span class="num mono">STEP 04</span>
+        <h3>Start investing</h3>
+        <p>Search any stock, mutual fund or F&O contract, place your order and track your portfolio in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE / PLATFORM ============ -->
+<section class="section" id="showcase" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="showcase-wrap">
+      <div class="reveal">
+        <div class="eyebrow">The 0Broker App</div>
+        <h2>A trading screen that gets out of your way</h2>
+        <p style="color:var(--text-muted)">Built around the things you check most: your portfolio value, your watchlist, and how fast you can place an order. No clutter, no unnecessary screens.</p>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> Live portfolio valuation with day-wise P&L breakdown</li>
+          <li><i class="fa-solid fa-circle-check"></i> One-tap buy/sell with pre-filled quantity from your holdings</li>
+          <li><i class="fa-solid fa-circle-check"></i> Custom watchlists with price alerts via SMS, email & push</li>
+          <li><i class="fa-solid fa-circle-check"></i> Advanced charting with 100+ technical indicators</li>
+          <li><i class="fa-solid fa-circle-check"></i> Dark mode by default — built for screens you'll stare at all day</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ps-head">
+              <span class="greet">Good morning, Aarav</span>
+              <i class="fa-regular fa-bell" style="color:var(--text-muted)"></i>
+            </div>
+            <div class="ps-balance">
+              <div class="label">Portfolio Value</div>
+              <div class="amt">₹4,82,310.50</div>
+              <div class="chg">▲ ₹6,240.30 (1.31%) Today</div>
+            </div>
+            <div class="ps-list-title">Your Holdings</div>
+            <div class="ps-stock">
+              <div><div class="nm">RELIANCE</div><div class="ex">NSE · Qty 12</div></div>
+              <div class="right" style="color:var(--mint)">+1.12%</div>
+            </div>
+            <div class="ps-stock">
+              <div><div class="nm">HDFC BANK</div><div class="ex">NSE · Qty 25</div></div>
+              <div class="right" style="color:var(--mint)">+0.47%</div>
+            </div>
+            <div class="ps-stock">
+              <div><div class="nm">TCS</div><div class="ex">NSE · Qty 6</div></div>
+              <div class="right" style="color:var(--red)">-0.34%</div>
+            </div>
+            <div class="ps-stock">
+              <div><div class="nm">NIFTYBEES</div><div class="ex">NSE · Qty 40</div></div>
+              <div class="right" style="color:var(--mint)">+0.61%</div>
+            </div>
+            <div class="ps-cta">Buy / Sell</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal reveal-delay-1">
+        <div class="num" data-target="85" data-suffix=" Lakh+">0</div>
+        <div class="lbl">Active Investors</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="num" data-target="2.4" data-decimals="1" data-prefix="₹" data-suffix=" Lakh Cr">0</div>
+        <div class="lbl">Assets Under Custody</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="num" data-target="19500" data-suffix="+">0</div>
+        <div class="lbl">Pin Codes Served</div>
+      </div>
+      <div class="stat reveal reveal-delay-4">
+        <div class="num" data-target="4.6" data-decimals="1" data-suffix=" ★">0</div>
+        <div class="lbl">Average App Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What Investors Say</div>
+      <h2>Trusted by traders and first-time investors alike</h2>
+      <p>A few words from people who moved their portfolios to 0Broker.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"I switched from a traditional broker mainly for the zero delivery brokerage, but the charting tools are what made me stay. Order execution is genuinely fast."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">PS</div>
+          <div>
+            <div class="name">Priya Sharma</div>
+            <div class="loc">Mumbai, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"Opened my account on a Sunday evening and was placing my first SIP order by Monday morning. The whole KYC process took maybe 12 minutes."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">RM</div>
+          <div>
+            <div class="name">Rohan Mehta</div>
+            <div class="loc">Pune, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">"The flat F&O pricing has saved me thousands every month compared to percentage-based brokerage. Support team also helped me set up margin trading without any hassle."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">AI</div>
+          <div>
+            <div class="name">Ananya Iyer</div>
+            <div class="loc">Bengaluru, Karnataka</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Frequently Asked Questions</div>
+      <h2>Everything you need to know before you start</h2>
+      <p>Can't find what you're looking for? Reach out through our contact section below.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">Is 0Broker SEBI registered and safe to use?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. 0Broker is registered with SEBI as a stockbroker and is a member of NSE, BSE and MCX, with depository services through CDSL. Your securities are held in your own Demat account in your name, and your funds are kept in segregated client accounts as mandated by SEBI regulations.</div></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">What are the brokerage and account charges?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">Equity delivery trades carry zero brokerage. Intraday equity, F&O, currency and commodity trades are charged at a flat ₹20 per executed order or 0.03% of the order value, whichever is lower. Account opening is free, and AMC charges (if applicable) are listed transparently in our pricing page before you sign up.</div></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-q">How long does it take to open an account?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">Most users complete the entire process — sign-up, Aadhaar-based e-KYC, bank linking and e-sign — in around 15 minutes. Your account is typically activated within 24 hours on working days, subject to verification.</div></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-4">
+        <div class="faq-q">Can I trade in F&O, commodities and currencies from the same account?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Once your trading account is active, you can enable segments for Futures & Options, Currency Derivatives and Commodities (MCX) directly from the app. Some segments may require additional income proof as per exchange and SEBI norms.</div></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">How do I withdraw funds from my trading account?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">You can request a withdrawal anytime from the "Funds" section of the app. Withdrawals to your registered bank account are typically processed within 24 hours on trading days through the exchange-mandated payout cycle.</div></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">Does 0Broker provide investment advice or stock tips?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><div class="faq-a-inner">Our research desk, registered with SEBI as a Research Analyst, publishes daily and weekly research reports covering technical and fundamental views. These are informational and educational in nature — please read our Disclaimer for full details on how to use this information.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Open your account, or just ask us a question</h2>
+      <p>Our support team typically responds within a few hours on working days.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-card reveal reveal-delay-1">
+        <div class="contact-info-row">
+          <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Registered Office</h4>
+            <p>0Broker Securities Pvt. Ltd., 4th Floor, Tower B, Cyber Heights, Sector 62, Noida, Uttar Pradesh – 201301, India</p>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ic"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Support Line</h4>
+            <p>+91 120 456 7890 (Mon–Sat, 9 AM – 7 PM IST)</p>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>support@0broker.in · grievance@0broker.in</p>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ic"><i class="fa-solid fa-id-card-clip"></i></div>
+          <div>
+            <h4>Regulatory Details</h4>
+            <p>SEBI Reg. No. INZ000XXXXXX · CIN: U67190UP2021PTC0XXXXX · NSE/BSE/MCX Member Code: 90XXX</p>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:0.92rem; margin-bottom:10px;">Follow Us</h4>
+          <div class="social-row">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal reveal-delay-2">
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fname">Full Name</label>
+              <input type="text" id="fname" placeholder="Enter your full name" required>
+            </div>
+            <div class="field">
+              <label for="fmobile">Mobile Number</label>
+              <input type="tel" id="fmobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+            </div>
+            <div class="field">
+              <label for="femail">Email Address</label>
+              <input type="email" id="femail" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="ftopic">I'm Interested In</label>
+              <select id="ftopic">
+                <option>Opening a new Demat & Trading account</option>
+                <option>Equity & F&O trading</option>
+                <option>Mutual Funds / SIP</option>
+                <option>IPO applications</option>
+                <option>General support / Existing account query</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fmessage">Your Message</label>
+              <textarea id="fmessage" placeholder="Tell us a bit about what you're looking for..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:18px;">
+            <i class="fa-solid fa-paper-plane"></i> Submit Request
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i> Thanks! Your request has been received — our team will reach out shortly.
+          </div>
+          <p class="form-note">By submitting this form, you agree to our <a href="#" data-modal="terms" style="color:var(--mint)">Terms & Conditions</a> and <a href="#" data-modal="privacy" style="color:var(--mint)">Privacy Policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark">0B</span>
+          0<span>Broker</span>
+        </a>
+        <p>0Broker Securities Pvt. Ltd. is a SEBI-registered stockbroker and depository participant, offering equity, derivatives, commodity, currency and mutual fund investing through a single platform.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#services">Equity Trading</a></li>
+          <li><a href="#services">Futures & Options</a></li>
+          <li><a href="#services">Mutual Funds</a></li>
+          <li><a href="#services">IPO</a></li>
+          <li><a href="#services">Commodity (MCX)</a></li>
+          <li><a href="#services">Currency Derivatives</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" data-modal="terms">Terms & Conditions</a></li>
+          <li><a href="#" data-modal="disclaimer">Disclaimer</a></li>
+          <li><a href="#" data-modal="privacy">Privacy Policy</a></li>
+          <li><a href="#contact">Grievance Redressal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <strong style="color:var(--text-muted)">Disclaimer:</strong> Investments in securities markets are subject to market risks. Read all related documents carefully before investing. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. 0Broker Securities Pvt. Ltd. is a member of NSE, BSE & MCX, and a Depository Participant with CDSL. SEBI Registration No. INZ000XXXXXX. For any grievances, contact grievance@0broker.in or visit SEBI SCORES at scores.sebi.gov.in.
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 0Broker Securities Pvt. Ltd. All rights reserved.</span>
+      <span>Made for investors across India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="modalTerms">
+  <div class="modal-box">
+    <button class="modal-close" data-close><i class="fa-solid fa-xmark"></i></button>
+    <h2>Terms & Conditions</h2>
+    <div class="modal-sub">Last updated: June 2026</div>
+    <p>These Terms & Conditions ("Terms") govern your access to and use of the 0Broker website, mobile application and trading services (collectively, the "Services") provided by 0Broker Securities Pvt. Ltd. ("0Broker", "we", "us"). By creating an account or using our Services, you agree to be bound by these Terms.</p>
+
+    <h4>1. Eligibility & Account Registration</h4>
+    <ul>
+      <li>You must be at least 18 years old and legally capable of entering into a binding contract under Indian law.</li>
+      <li>You must complete KYC (Know Your Customer) verification as mandated by SEBI, including PAN, Aadhaar and bank account details.</li>
+      <li>You are responsible for maintaining the confidentiality of your login credentials and for all activity under your account.</li>
+    </ul>
+
+    <h4>2. Trading & Brokerage</h4>
+    <ul>
+      <li>All orders placed through our platform are subject to exchange rules, market hours, and circuit limits set by NSE, BSE and MCX.</li>
+      <li>Brokerage, statutory charges (STT, GST, stamp duty, exchange transaction charges) and other levies will be charged as per the published tariff and applicable law, and may change from time to time with prior notice.</li>
+      <li>0Broker reserves the right to refuse, cancel or square-off orders in case of insufficient margin, suspected fraudulent activity, or as required by exchange/regulatory directives.</li>
+    </ul>
+
+    <h4>3. Client Funds & Securities</h4>
+    <ul>
+      <li>Client funds are held in segregated bank accounts separate from 0Broker's own funds, in accordance with SEBI's client fund segregation norms.</li>
+      <li>Securities purchased are credited to your Demat account held with CDSL in your own name.</li>
+    </ul>
+
+    <h4>4. Limitation of Liability</h4>
+    <p>0Broker shall not be liable for any losses arising from market fluctuations, system outages beyond our reasonable control, internet connectivity issues, or delays caused by exchanges, banks, or third-party service providers.</p>
+
+    <h4>5. Account Suspension & Termination</h4>
+    <p>We may suspend or terminate your account if we reasonably believe you have violated these Terms, applicable law, or exchange regulations, or in case of prolonged inactivity, subject to applicable regulatory requirements regarding client fund and securities settlement.</p>
+
+    <h4>6. Amendments</h4>
+    <p>0Broker may update these Terms from time to time. Continued use of the Services after changes are posted constitutes acceptance of the revised Terms. Material changes will be communicated via email or in-app notification.</p>
+
+    <h4>7. Governing Law</h4>
+    <p>These Terms are governed by the laws of India, and any disputes shall be subject to arbitration as per the SEBI/exchange-prescribed investor grievance and arbitration mechanism, with courts at Noida, Uttar Pradesh having exclusive jurisdiction for matters not covered by such mechanism.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalDisclaimer">
+  <div class="modal-box">
+    <button class="modal-close" data-close><i class="fa-solid fa-xmark"></i></button>
+    <h2>Disclaimer</h2>
+    <div class="modal-sub">Last updated: June 2026</div>
+
+    <h4>Market Risk</h4>
+    <p>Investments in the securities market are subject to market risk. Please read all scheme-related and offer documents carefully before investing. Past performance of any security, index, or scheme is not indicative of future returns. There is no assurance or guarantee that the objectives of any investment will be achieved.</p>
+
+    <h4>No Investment Advice</h4>
+    <p>Content on this website, including market commentary, charts, research notes and stock ideas, is provided for general informational and educational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell any security. You should consult your own financial advisor before making any investment decisions, taking into account your specific financial situation and risk appetite.</p>
+
+    <h4>Research Reports</h4>
+    <p>Research reports, where published, are prepared by analysts registered with SEBI as Research Analysts and reflect their personal views based on publicly available information believed to be reliable, but the accuracy or completeness of such information is not guaranteed. 0Broker, its analysts, and associated persons may hold positions in securities discussed, and such interests will be disclosed as required by applicable regulations.</p>
+
+    <h4>Regulatory Status</h4>
+    <p>Registration as a stockbroker with SEBI, and membership of NSE, BSE, MCX, and CDSL, does not constitute an endorsement of 0Broker's services by these bodies, nor does it guarantee the safety of funds or assure any returns to investors.</p>
+
+    <h4>Third-Party Links</h4>
+    <p>Our website may contain links to third-party websites or services. 0Broker does not control and is not responsible for the content, accuracy, or practices of such third-party sites.</p>
+
+    <h4>Technology & Connectivity</h4>
+    <p>While we strive for high availability, trading involves dependency on internet connectivity, mobile networks, exchange systems, and third-party infrastructure. 0Broker is not responsible for losses arising from delays, outages or errors caused by such factors that are beyond our reasonable control.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalPrivacy">
+  <div class="modal-box">
+    <button class="modal-close" data-close><i class="fa-solid fa-xmark"></i></button>
+    <h2>Privacy Policy</h2>
+    <div class="modal-sub">Last updated: June 2026</div>
+    <p>This Privacy Policy explains how 0Broker Securities Pvt. Ltd. collects, uses, stores, and protects your personal information when you use our website, mobile application and services.</p>
+
+    <h4>1. Information We Collect</h4>
+    <ul>
+      <li><strong style="color:var(--text)">Identity & KYC data:</strong> Name, date of birth, PAN, Aadhaar (via UIDAI-authorised e-KYC), photograph, signature, and bank account details.</li>
+      <li><strong style="color:var(--text)">Contact information:</strong> Mobile number, email address, and residential address.</li>
+      <li><strong style="color:var(--text)">Usage data:</strong> Device information, IP address, app usage patterns, and order/transaction history.</li>
+      <li><strong style="color:var(--text)">Communications:</strong> Messages you send via our contact forms, chat, or support channels.</li>
+    </ul>
+
+    <h4>2. How We Use Your Information</h4>
+    <ul>
+      <li>To open, verify and maintain your trading and Demat accounts as required by SEBI, CDSL, NSDL and exchange regulations.</li>
+      <li>To process orders, settle trades, and facilitate fund transfers between your bank account and trading account.</li>
+      <li>To send important account, transaction, and regulatory notifications via SMS, email, or app push notifications.</li>
+      <li>To improve our products, detect and prevent fraud, and comply with legal and regulatory reporting obligations (including to SEBI, Income Tax authorities, and FIU-IND under PMLA).</li>
+    </ul>
+
+    <h4>3. Sharing of Information</h4>
+    <p>We share data only with regulators (SEBI, exchanges, depositories), KYC Registration Agencies (KRAs), banking partners for fund settlement, and technology vendors strictly for providing our services — all under appropriate confidentiality and data protection obligations. We do not sell your personal data to advertisers or unrelated third parties.</p>
+
+    <h4>4. Data Security</h4>
+    <p>We use industry-standard encryption (TLS) for data in transit, encrypted storage for sensitive data at rest, two-factor authentication for account access, and restricted internal access controls based on role and need.</p>
+
+    <h4>5. Cookies</h4>
+    <p>Our website uses cookies and similar technologies to remember your preferences, keep you securely logged in, and understand how visitors use our site so we can improve it. You can control cookie settings through your browser.</p>
+
+    <h4>6. Data Retention</h4>
+    <p>We retain KYC, transaction and account records for the period mandated by SEBI and other applicable regulations (typically a minimum of 5–8 years after account closure), and other data only for as long as necessary for the purposes described in this policy.</p>
+
+    <h4>7. Your Rights</h4>
+    <p>You may request access to, correction of, or deletion of your personal data (subject to regulatory record-keeping requirements) by writing to privacy@0broker.in. You may also opt out of non-essential marketing communications at any time.</p>
+
+    <h4>8. Contact</h4>
+    <p>For any privacy-related questions or concerns, write to us at privacy@0broker.in or at our registered office address listed in the Contact section of this website.</p>
+  </div>
+</div>
+
+<script>
+  // ===== Mobile nav toggle =====
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // ===== Scroll reveal animations =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ===== Animated counters =====
+  const counters = document.querySelectorAll('.stat .num');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || "0");
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = target * eased;
+          el.textContent = prefix + value.toFixed(decimals) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = prefix + target.toFixed(decimals) + suffix;
+        }
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ===== FAQ accordion =====
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!wasActive) item.classList.add('active');
+    });
+  });
+
+  // ===== Modals =====
+  const modalMap = {
+    terms: document.getElementById('modalTerms'),
+    disclaimer: document.getElementById('modalDisclaimer'),
+    privacy: document.getElementById('modalPrivacy')
+  };
+  document.querySelectorAll('[data-modal]').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = modalMap[trigger.dataset.modal];
+      if (modal) modal.classList.add('open');
+    });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target.closest('[data-close]')) {
+        overlay.classList.remove('open');
+      }
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  // ===== Contact form =====
+  const contactForm = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formSuccess.classList.add('show');
+    contactForm.reset();
+    setTimeout(() => formSuccess.classList.remove('show'), 5000);
+  });
+
+  // ===== Sticky navbar shadow on scroll =====
+  const navHeader = document.querySelector('.nav-wrap');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      navHeader.style.boxShadow = '0 10px 30px rgba(0,0,0,0.25)';
+    } else {
+      navHeader.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
